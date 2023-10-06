@@ -98,7 +98,7 @@ TO BE COMPLETED
 We don't support direct installation on Windows, instead we recommended using a Linux virtual machine.
 The combination of Virtualbox and Vagrant works quite well.
 
-### Prerequisites:
+### Prerequisites
 
 - Install Oracle Virtual Box on your machine.
 - Install Vagrant from [here](https://developer.hashicorp.com/vagrant/downloads) (choose your platform)
