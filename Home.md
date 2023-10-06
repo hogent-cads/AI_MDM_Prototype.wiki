@@ -2,7 +2,7 @@
 
 ## Installation
 
-You can find detailed installation instructions [here](Installation.md).
+You can find detailed installation instructions on the [[Installation]] page.
 
 ## Quick Overview
 
