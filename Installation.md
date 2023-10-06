@@ -36,7 +36,7 @@ Note:
 
 You can stop the container using.
 ```
-sudo docker container stop aimdm_container
+docker container stop aimdm_container
 ```
 Note:
 
@@ -51,7 +51,7 @@ Note:
 - Move into the top directory of the project. This directory contains the `Dockerfile`.
 - Build the image using:
 ```
-sudo docker build --tag hogentcads/aimdm .
+docker build --tag hogentcads/aimdm .
 ```
 - After the image is built, you can start (and stop) it as described in the previous section.
 
