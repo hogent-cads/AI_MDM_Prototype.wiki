@@ -47,7 +47,7 @@ Note:
 
 > This section is only relevant is you want to build a docker image from the source code yourself.
 
-- First, obtain a copy of the (github repository)[https://github.com/hogent-cads/AI_MDM_Prototype], e.g. using `git clone`
+- First, obtain a copy of the [github repository](https://github.com/hogent-cads/AI_MDM_Prototype), e.g. using `git clone`
 - Move into the top directory of the project. This directory contains the `Dockerfile`.
 - Build the image using:
 ```
