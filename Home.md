@@ -10,11 +10,10 @@ You can find detailed installation instructions on the [[Installation]] page.
 
 We are going to present a scenario where you can use a large part of the tool's functionality.
 If you followed the installation instructions, the tool will be available as a web application (web page) 
-that you can access using your browser, e.g. [http://localhost/aimdmtool](http://localhost/aimdmtool). Visting
+that you can access using your browser, e.g. [http://localhost/aimdmtool](http://localhost/aimdmtool). Visiting
 this page should yield a page very similar to the one below:
 
-IMAGE HERE
-
+[[/images/start-screen.png|Starting screen of the tool]]
 
 
 ## User Guide
