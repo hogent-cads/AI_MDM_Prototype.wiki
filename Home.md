@@ -15,5 +15,10 @@ this page should yield a page very similar to the one below:
 
 [[/images/start-screen.png|Starting screen of the tool]]
 
+Expanding the `Functionality` menu let's you choose between the different functionalities of the tool.
+
+[[/images/start-screen-functionalities.png|Starting screen of the tool with functionality menu expanded]]
+
+
 
 ## User Guide
