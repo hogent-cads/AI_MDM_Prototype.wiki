@@ -67,7 +67,8 @@ Note: The following steps were tested on Alma Linux 9.1.
 - Obtain a copy of the [installation script](https://raw.githubusercontent.com/hogent-cads/AI_MDM_Prototype/main/install-aimdm.sh), e.g. using `wget` or `curl`.
 - Make sure the installation script is executable, e.g. `chmod 755 install-aimdm.sh`
 - Run the installation script: `./install-aimdm.sh`
-- Make sure the start script is executable, e.g. `chmod 755 start-aimdm.sh`
+- The installation script will create a directory `AI_MDM_Prototype` in the current directory.  This directory contains the tool. Move into this directory.
+- The `AI_MDM_Prototype` directory contains the script `start-aimdm.sh` to start the tool. Make sure the start script is executable, e.g. `chmod 755 start-aimdm.sh`
 - Start the tool using: `./start_aimdm.sh`
 
 Stopping the tool can be done by killing the processes running on port `8080` and `8051`.
@@ -78,7 +79,7 @@ Stopping the tool can be done by killing the processes running on port `8080` an
 
 > This section requires quite a large number of manual steps.
 
-- Install required software (you can see the list in [install-aimdm.sh](https://raw.githubusercontent.com/hogent-cads/AI_MDM_Prototype/main/install-aimdm.sh).
+- Install required software (you can see the list in [install-aimdm.sh](https://raw.githubusercontent.com/hogent-cads/AI_MDM_Prototype/main/install-aimdm.sh)).
   - `git`
   - `nginx`
   - `java` (version 8)
@@ -86,12 +87,69 @@ Stopping the tool can be done by killing the processes running on port `8080` an
   - `pip`
   - `gcc`
 - Download 4 external files:
-  - [zingg.jar](https://github.com/zinggAI/zingg/releases/download/v0.3.4/zingg-0.3.4-SNAPSHOT-spark-3.1.2.tar.gz)
-  - [spark.jar](https://github.com/zinggAI/zingg/releases/download/v0.3.4/zingg-0.3.4-SNAPSHOT-spark-3.1.2.tar.gz)
+  - [zingg.tar.gz](https://github.com/zinggAI/zingg/releases/download/v0.3.4/zingg-0.3.4-SNAPSHOT-spark-3.1.2.tar.gz)
+  - [spark.tar.gz](https://github.com/zinggAI/zingg/releases/download/v0.3.4/zingg-0.3.4-SNAPSHOT-spark-3.1.2.tar.gz)
   - [metanome-cli.jar](https://github.com/sekruse/metanome-cli/releases/download/v1.1.0/metanome-cli-1.1.0.jar)
   - [pyro.jar](https://github.com/HPI-Information-Systems/pyro/releases/download/v1.0/pyro-distro-1.0-SNAPSHOT-distro.jar)
+- Download the software from the [github repository](https://github.com/hogent-cads/AI_MDM_Prototype), e.g. using `git clone`.
+- In the `AI_MDM_Prototype` directory, create a directory `external`.
+  - Unpack `zingg.tar.gz` and `spark.tar.gz` in the `external` directory.
+  - Create symbolic links in the `external` directory so that we have directories named `zingg` and `spark` that point to the directories created by unpacking the archives.
+  - Create a directory `metanome-utils` in the `external` directory and move the `metanome-cli.jar` and `pyro.jar` files into this directory.
+  - After doing this, you should have the following directory structure:
+```bash
+[vagrant@localhost AI_MDM_Prototype]$ ls -l external/
+total 4
+drwxr-xr-x.  2 vagrant vagrant   79 Oct  9 07:32 metanome-utils
+lrwxrwxrwx.  1 vagrant vagrant   25 Oct  9 07:32 spark -> spark-3.1.2-bin-hadoop3.2
+drwxr-xr-x. 13 vagrant vagrant 4096 Oct  9 07:32 spark-3.1.2-bin-hadoop3.2
+lrwxrwxrwx.  1 vagrant vagrant   11 Oct  9 07:32 zingg -> zingg-0.3.4
+drwxr-xr-x. 10 vagrant vagrant  187 Oct  9 07:32 zingg-0.3.4
+```
+and
+```bash	
+[vagrant@localhost AI_MDM_Prototype]$ ls -l external/metanome-utils/
+total 121236
+-rw-r--r--. 1 vagrant vagrant 79369275 Dec  8  2021 metanome-cli-1.1.0.jar
+-rw-r--r--. 1 vagrant vagrant 44770832 Dec  6  2021 pyro-distro-1.0-SNAPSHOT-distro.jar
+```
+- Next, install `miniconda` to create a virtual environment to install the Python packages into, e.g. using
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh -b
+source ./miniconda3/etc/profile.d/conda.sh
+``` 
+- Create a virtual environment and install the required Python packages, .e.g using
+```bash
+conda create -y -n aimdm python=3.10
+conda activate aimdm
+pip install -r requirements.txt gunicorn gunicorn[gevent]
+```
+- Adapt the `zingg.sh` script so that the virtual environment is activated before running the `zingg` command.
+```bash
+sed -i '/SPARK_HOME\/bin\/spark-submit/i source \/home\/vagrant\/miniconda3\/etc\/profile.d\/conda.sh && conda activate aimdm' AI_MDM_Prototype/external/zingg/scripts/zingg.sh
+```
 
-TO BE COMPLETED
+> Note, you may need to adapt the path to the `conda.sh` script in the command above.
+
+- Finally, you may wish to use `nginx` as a reverse proxy.
+  - Make sure `nginx` is installed.
+  - In the `nginx` configuration file, add the following to forward request to `/aimdmtool` to the streamlit server:
+```
+location /aimdmtool {
+          proxy_pass http://127.0.0.1:8501;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header Host $http_host;
+          proxy_redirect off;
+          proxy_http_version 1.1;
+          proxy_set_header Upgrade $http_upgrade;
+          proxy_set_header Connection "upgrade";
+        }
+```
+  - You may also wish to change the value of `client_max_body_size` to a larger value, e.g. `100M` or `200M`, otherwise you may get an error when uploading large files.
+  - Make sure `nginx` is running and restart it to make sure the configuration changes are applied.
+- Start the tool using `./start-aimdm.sh` in the `AI_MDM_Prototype` directory.
+
 
 ## Local Installation on Windows
 
