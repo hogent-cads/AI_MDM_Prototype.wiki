@@ -8,7 +8,7 @@ You can find detailed installation instructions on the [[Installation]] page.
 
 > In this section we assume that the tool has been installed using the instructions on the [[Installation]] page.
   
-> We use a sample dataset "resto.csv" which can be found [[/files/resto.csv|here]]. 
+> We use a sample dataset "resto.csv" which can be found [here](https://github.com/hogent-cads/AI_MDM_Prototype/wiki//files/resto.csv).
 
 We present a scenario where you can use a large part of the tool's functionality.
 If you followed the installation instructions, the tool will be available as a web application (web page) 
