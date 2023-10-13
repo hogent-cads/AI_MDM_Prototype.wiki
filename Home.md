@@ -21,6 +21,8 @@ Expanding the `Functionality` menu let's you choose between the different functi
 
 ### Data Profiling
 
+Data Profiling is all about "getting to know your data".  It is the process of examining your data and collecting and displaying statistics or informative summaries about that data. The tool provides two profiling reports, that learn you a.o. which variables are correlated, which variables are as good as constant or have many missing values. 
+
 ### Data Cleaning
 
 ### Deduplication
