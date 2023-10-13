@@ -19,6 +19,12 @@ Expanding the `Functionality` menu let's you choose between the different functi
 
 [[/images/start-screen-functionalities.png|Starting screen of the tool with functionality menu expanded]]
 
+### Data Profiling
 
+### Data Cleaning
+
+### Deduplication
+
+### Rule Learning
 
 ## User Guide
