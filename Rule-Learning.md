@@ -90,16 +90,16 @@ Next to each rule you can see the **confidence** of each rule.
 On the right side of the screen you can find more information about the 
 individual rules. You can see:
 
-- The **mapping** that was created for this rule. E.g. you can see that the algorithm discovered that `a_one` and `b_five` always leads to `c_six`. In this case you can see that the combination `a_one` and `b_five` occurs 50 times (`__SUPPORT_LHS`) and that is was always followed by `c_six` (`__SUPPORT_LHS_AND_RHS`).
+- The **mapping** that was created for the selected rule, which in the screenshot above is `a,b -> c`. E.g. you can see that the algorithm discovered that `a_one` and `b_five` always leads to `c_six`. In this case you can see that the combination `a_one` and `b_five` occurs 50 times (`__SUPPORT_LHS`) and that is was always followed by `c_six` 50 times (`__SUPPORT_LHS_AND_RHS`). However, on the third row, we can see that the combination `a_one` and `b_one` lead to `c_two` 52 times out of 54. The two rows where this isn't the case are potential errors in the dataset.
 - Rows in the dataset that do not comply with this mapping. E.g. the top row shows a row that contains `a_two` and `b_four` that is mapped to `c_four` where the mapping above will tell you that this should be `c_six` (although this is not visible on the screenshot above). 
 
- Once you are satisfied that the at least some of the rules found by the algorithm are correct and you want to use them to get suggestions for corrections, you can select these rules and then click the `Give Suggestions` button.
+ Once you are satisfied that at least some of the rules found by the algorithm are correct and you want to use them to get suggestions for corrections, you can select these rules and then click the `Give Suggestions` button.
 
 [[/images/rule-learning-selecting-rules.png|Rule Learning Selecting Rules]]
 
 After running for a (little) while, the algorithm will present you with a list of suggestions for corrections.
 
-[[/images/rule-learning-suggestions.png|Rule Learning Suggestions]]
+[[/images/rule-learning-suggestions-page.png|Rule Learning Suggestions]]
 
 For each suggestion you can see:
 - The "best" rule that was applied for this suggestion `__BEST_RULE`.
