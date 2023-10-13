@@ -8,7 +8,7 @@ You can find detailed installation instructions on the [[Installation]] page.
 
 > In this section we assume that the tool has been installed using the instructions on the [[Installation]] page.
   
-> We use a sample dataset "resto.csv" which can be found [here](files/resto.csv). 
+> We use a sample dataset "resto.csv" which can be found [here](/files/resto.csv). 
 
 We present a scenario where you can use a large part of the tool's functionality.
 If you followed the installation instructions, the tool will be available as a web application (web page) 
