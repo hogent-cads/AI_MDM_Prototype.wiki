@@ -97,7 +97,7 @@ individual rules. You can see:
 
 [[/images/rule-learning-selecting-rules.png|Rule Learning Selecting Rules]]
 
-After running for a (little) while, the algorithm will present you with a list of suggestions for corrections.
+After running for a (little) while, the application will present you with a list of suggestions for corrections.
 
 [[/images/rule-learning-suggestions-page.png|Rule Learning Suggestions]]
 
@@ -105,7 +105,7 @@ For each suggestion you can see:
 - The "best" rule that was applied for this suggestion `__BEST_RULE`.
 - The "best" prediction made by this rule: `__BEST_PREDICTION`.
 
-If you select one of those suggestions, the value in the consequent column (i.e. the column on the right of the `->`) will be replaced by the value in the `__BEST_PREDICTION` column.
+If you select one of those suggestions, the value in the consequent column (i.e. the column on the right of the `=>`) will be replaced by the value in the `__BEST_PREDICTION` column.  (This will only happen after you click the `Apply the selected suggestions` button.)
 
 You can (and should) look at the suggested suggestions and decide which one you want to apply to your dataset. You can the click the `Apply the selected suggestions` button to apply the selected suggestions to your dataset.
 
