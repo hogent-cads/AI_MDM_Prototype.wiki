@@ -7,6 +7,7 @@ You can find detailed installation instructions on the [[Installation]] page.
 ## Quick Overview
 
 > In this section we assume that the tool has been installed using the instructions on the [[Installation]] page.
+  
 > We use a sample dataset "resto.csv" which can be found [[|here]]. 
 
 We present a scenario where you can use a large part of the tool's functionality.
