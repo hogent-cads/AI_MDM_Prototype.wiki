@@ -8,7 +8,9 @@ You can find detailed installation instructions on the [[Installation]] page.
 
 > In this section we assume that the tool has been installed using the instructions on the [[Installation]] page.
   
-> We use a sample dataset "resto.csv" which can be found [here](https://github.com/hogent-cads/AI_MDM_Prototype/wiki//files/resto.csv).
+> We use a sample dataset "resto.csv" which can be downloaded [here](https://github.com/hogent-cads/AI_MDM_Prototype/wiki//files/resto.csv). This file contains restaurant info collected from different sources:
+
+[[/images/resto.png|Restaurant samples]]
 
 We present a scenario where you can use a large part of the tool's functionality.
 If you followed the installation instructions, the tool will be available as a web application (web page) 
