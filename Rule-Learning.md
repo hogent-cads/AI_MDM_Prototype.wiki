@@ -35,7 +35,7 @@ Columns `f` and `g` contain integer numerical values. The ranges are as follows:
 - column `g`: 21 values. Integers between 0 and 20.
 
 
-> The dataset can be downloaded from [here](https://raw.githubusercontent.com/hogent-cads/AI_MDM_Prototype/main/data/wiki-rule-learning.csv).
+> The dataset can be downloaded from [here](https://raw.githubusercontent.com/hogent-cads/AI_MDM_Prototype/main/data/wiki/example-dataset-rule-learning.csv).
 
 The dataset has the following structure:
 
