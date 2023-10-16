@@ -25,13 +25,13 @@ Expanding the `Functionality` menu let's you choose between the different functi
 
 ### Data Profiling
 
-Data Profiling is all about "getting to know your data".  It is the process of examining your data and collecting and displaying statistics or informative summaries about that data. The tool provides two profiling reports, that learn you a.o. which variables are correlated, which variables are as good as constant or have many missing values. 
+Data Profiling is all about __getting to know your data__.  It is the process of examining your data and collecting and displaying statistics or informative summaries about that data. The tool provides two profiling reports, that learn you a.o. which variables are correlated, which variables are as good as constant or have many missing values. 
 
-You have the choice between *Pandas Profiling* and *Dataprep Profiling*, which are both open source tools:
+You have the choice between `Pandas Profiling` and `Dataprep Profiling`, which are both open source tools:
 
 [[/images/profiling.png|Profiling tools]]
 
-Both reports show some basis statistical information about your data. The example below show the Dataprep report for the field "type" in the resto dataset. 
+Both reports show some basis statistical information about your data. The example below show the Dataprep report for the field "type" in the resto dataset:
 
 [[/images/dataprep.png|Dataprep]]
 
