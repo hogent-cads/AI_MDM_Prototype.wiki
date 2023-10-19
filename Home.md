@@ -35,7 +35,7 @@ Both reports show some basis statistical information about your data. The exampl
 
 [[/images/dataprep.png|Dataprep]]
 
-Studying the data profiling reports might uncover possible areas for use of the other tools. 
+Studying the data profiling reports might uncover possible areas for use of the other tools, which we discuss briefly hereafter. 
 
 ### Data Cleaning
 
