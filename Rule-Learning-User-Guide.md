@@ -80,3 +80,78 @@ The `Advanced Settings` area allows you to change the following settings:
 - `fi_threshold`: A rule will only be shown if its `fi` value is higher than this threshold.  Both these thresholds are used to more quickly discard rules without having the calculate the value of the c-metric which may involve having to calculate the RFI-metric which is computationally expensive.
 
 
+## Found Rules
+
+The `Found Rules` page shows the rules that have been found.
+
+Beneath `Choose rules to give suggestions` you can see each rule that has been found. You can sort the rules according to their confidence.  By selecting one or more rules by clicking the checkbox next to the rule, you can use these rules to give suggestions for error correction.
+
+Below this list you find two buttons:
+- `Give Suggestions` will use the **selected** rules to give suggestions for error correction. These suggestions will be shown on the `Suggestions` page.
+- `Download Selected Rules` will download the selected rules as a file in JSON-format.
+
+In order to help you decide which rules to use you can more information about each rule by selecting the rule in the dropdown menu below `More info about a rule:`. This will show you the following information:
+-  `Found Mapping`: for each combination of the values in the LHS of the rule the most common corresponding RHS value is shown. The columns `__SUPPORT_LHS` and `__SUPPORT_LHS_AND_RHS` show the support of the LHS and the combination of the LHS and RHS respectively.  
+
+> The support of the LHS is the number of times the LHS appears in the dataset. The support of the LHS and RHS is the number of times the combination of the LHS and RHS appears in the dataset.  The confidence of a rule is hence equal to the support of the LHS and RHS divided by the support of the LHS.
+
+Beneath `Rows that do not comply with the found mapping` all the rows that do not comply with the found mapping are shown. For your convenience, also the `Row in the data` is shown. This is the row number in the original data set. 
+
+> Note: you can filter these columns to limit the number of rows that is shown.
+
+It may happen that a rule hasn't been found that you believe should exist in the dataset.
+Below `Validate own rule` you can create a rule by adding columns in the drop down box below `Choose the antecedent set`.  After choosing the consequent column in `Choose the consequent column` you can click `Validate own rule` to compute the value mapping and the confidence for this rule.  You get the same information as for the found rules:
+- The mapping that was found, beneath `Most likely mapping`.
+- The rows that do not comply with this mapping, beneath `Rows that do not comply with the found mapping`.
+
+If you are happy and would like this rule to give suggestions for error correction, you can click `Add own rule to suggestions`.  This will add the rule to the list of rules that can be used to give suggestions for error correction, i.e. it will move the rule into the list of rules beneath `Choose rules to give suggestions`.
+
+## Suggestions
+
+The `Suggestions` page shows the suggestions that have been found. For each suggestion you can see
+- the `Row in the data` which is the row number in the original data set;
+- the `__BEST_RULE` which is the rule that was used to generate the suggestion. The suggestion is always for the consequent column of the rule;
+- the `__BEST_PREDICTION` which is the value that was predicted for the column that was corrected;	
+- the `__ACTUAL_RHS` which is the value that is currently present in the RHS column.
+
+> **How are suggestions generated?** 
+> This side note describes the algorithm behind the generation of suggestions.
+>
+> The input to this algorithm is a set of rules, and a dataset.  The output is a set of suggestions for error correction.
+>
+> The main issue is that different rules may give different suggestions for the same row.
+> The underlying idea of the algorithm is to give that suggestion that **maximizes the number of rules that will be satisfied after the correction**.
+> 
+> The algorithm starts by gathering all the rows of the dataset that *might* need correcting according to at least one of the rules.
+> Then the following algorithm is executed.
+> ```
+> for each row r that might need correcting:
+>   best_rule = None; best_score = -infinity
+>   for each column rule cr:
+>     score = 0
+>     adapted_row = apply suggestion made by cr to r
+>     for each column rule cr2:
+>       if cr2 is satisfied by adapted_row:
+>         score = score + 1
+>       else:
+>         score = score - 1
+>     if score > best_score:
+>       best_score = score
+>       best_rule = cr
+>
+>   remember best_rule as the rule that should be used to correct r
+>```
+>
+> As you can see, this algorithm can become quite slow when a lot of rules are involved. The number of rows will typically grow and the algorithm itself is quadractic in the number of rules. If you find that the algorithm is too slow it may help to reduce the number of rules that are used to generate suggestions.
+
+
+You should look carefully at the given suggestions and decide which ones you deem to be "correct". You can select a suggestion by clicking the check box next to it.
+
+By clicking the `Apply the selected suggestions button` you can apply the selected suggestions to the dataset.  This will replace the values in the RHS column with the predicted values.
+
+After applying the suggestions some more buttons will appear:
+
+- `Update rules`: this will take you back to the previous screen, but the rules will be updated to reflect the changes that were made to the dataset.
+- `Download modified dataset` will download the modified dataset as a CSV file.
+
+
