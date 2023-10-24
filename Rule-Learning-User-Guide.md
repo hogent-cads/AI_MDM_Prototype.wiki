@@ -59,15 +59,11 @@ When using the `FPG-FD` algorithm, you can also choose the following settings:
 >
 > - The **g3** metric, which is derived from the `g3'` metric which in turn is derived from  `G3`.  Given an approximate functional dependency $X \rightarrow Y$, `G3` is defined as follows: "it is the minimum number of rows that needs to be changed (or removed) so that the confidence of $X \rightarrow Y$ is $100\%$. Hence, the value of `G3` is between $0$ and the number of rows minus the number of different values in $X$ ($n - |X|$). We can normalize to get `g3'`: $g_3' = \frac{G_3}{n - |X|}$. Finally, we can invert to get `g3`: $g_3 = 1 - g_3'$. A rule with a confidence of 100% has a `g3` value of $1$.
 > - The **fi** metric, which stands for "Fraction of Information". The `fi` metric of an approximate functional dependency $X \rightarrow Y$ stands for the relative drop in uncertainty in $Y$ given $X$, where the uncertainty is measured using the (conditional) entropy. More in particular:
-> $$
-> FI(X \rightarrow Y) = \begin{cases} 0 & \text{if } |\mathrm{dom}(Y)| = 1 \\ 
-\frac{H(Y) - H(Y|X)}{H(Y)} & \text{otherwise} \end{cases}
-> $$
+$$FI(X \rightarrow Y) = 0\  \mathrm{if}\ |\mathrm{dom}(Y)| = 1$$ and  
+$$FI(X \rightarrow Y)= \frac{H(Y) - H(Y|X)}{H(Y)}\ \mathrm{otherwise}.$$
 > In this formula
-> $$
-> H(Y) = - \sum_{y \in \mathrm{dom}(Y)} p(y) \log p(y)\quad \text{and} \quad H(Y|X) = - \sum_{xy \in \mathrm{dom}(XY)} p_{xy} \log \frac{p_{xy}}{p_x}
-> $$
-> - Finally, there is the "reliable fraction of information" or `RFI` which is meant to combat the fact that `FI` systematically overestimates the dependency between $X$ and $Y$, especially when $X$ has a large domain. Unfortunately, the calculation of the RFI-metric is very computationally expensive, so you have to try and avoid it its calculation if possible.
+$$H(Y) = - \sum_{y \in \mathrm{dom}(Y)} p(y) \log p(y)\quad \mathrm{and} \quad H(Y|X) = - \sum_{xy \in \mathrm{dom}(XY)} p_{xy} \log \frac{p_{xy}}{p_x}$$
+> - Finally, there is the "reliable fraction of information" or `RFI` which is meant to combat the fact that `FI` systematically overestimates the dependency between $X$ and $Y$, especially when $X$ has a large domain. Unfortunately, the calculation of the RFI-metric is very computationally expensive, so you have to try and avoid its calculation if possible.
 
 
 When selecting the `Pyro` algorithm, the following settings are available:
