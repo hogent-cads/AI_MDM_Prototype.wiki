@@ -44,3 +44,9 @@ Studying the data profiling reports might uncover possible areas for use of the 
 ### Rule Learning
 
 ## User Guide
+
+In the user guide we give a more detailed overview of the different functionalities of the tool. When appropriate we also give some explanation about the underlying algorithms.
+
+### Rule Learning
+
+You can find the user guide for the rule learning functionality on the [[Rule-Learning-User-Guide]] page.
