@@ -47,6 +47,10 @@ Studying the data profiling reports might uncover possible areas for use of the 
 
 In the user guide we give a more detailed overview of the different functionalities of the tool. When appropriate we also give some explanation about the underlying algorithms.
 
+### Data Cleaning
+
+You can find the user guide for the data cleaning functionality on the [[Data-Cleaning-User-Guide]] page.
+
 ### Deduplication
 
 You can find the user guide for the deduplication functionality on the [[Deduplication-User-Guide]] page.
