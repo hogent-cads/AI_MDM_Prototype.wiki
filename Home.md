@@ -43,11 +43,9 @@ We now choose Data Cleaning from the Functionality dropdown and load again the r
 
 [[/images/datacleaning_resto.png|Datacleaning-resto]]
 
-We now have three options for data cleaning: Structure Detection, Fuzzy Matching and Cleaning Pipelines. 
+We have three options for data cleaning: Structure Detection, Fuzzy Matching and Cleaning Pipelines. 
 
 #### Structure Detection
-
-Hiermee vinden we  gemakkelijk waarden in een kolom met een afwijkend patroon, bijv. een cijfer in één enkele familienaam, terwijl in de rest van de lijnen de familienaam enkel letters bevat. 
 
 With structure detection we can easily find fields with an anomalous pattern, e.g. a digit in a lastname, if all other rows only have letters in their lastname. 
 
@@ -57,7 +55,7 @@ Fuzzy matching allows to find similar values in a single column based on some di
 
 [[/images/fuzzy-matching-clusters.png|Fuzzy Matching-resto]]
 
-Finally, you can confirm the found clusters and replace choose an single value for each cluster. 
+Finally, you can confirm the found clusters and choose an single value for each cluster. 
 
 #### Cleaning Pipelines
 
