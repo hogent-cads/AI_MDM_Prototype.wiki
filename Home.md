@@ -55,7 +55,7 @@ Fuzzy matching allows to find similar values in a single column based on some di
 
 [[/images/fuzzy-matching-clusters.png|Fuzzy Matching-resto]]
 
-Finally, you can confirm the found clusters and choose an single value for each cluster. 
+Finally, you can confirm the found clusters and choose a single value for each cluster. 
 
 #### Cleaning Pipelines
 
