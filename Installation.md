@@ -168,7 +168,7 @@ The combination of Virtualbox and Vagrant works quite well.
 - Create a directory for the tool.
 - Download the `Vagrantfile` from [here](https://raw.githubusercontent.com/hogent-cads/AI_MDM_Prototype/main/Vagrantfile) `Vagrantfile` (not `Vagrant.txt`!)
 - Download `install-aimdm.sh` from  [here](https://raw.githubusercontent.com/hogent-cads/AI_MDM_Prototype/main/install-aimdm.sh) `install-aimdm.sh`.
-- Open Git Bash from the directory were you saved both files.
+- Open Git Bash from the directory were you saved both files, e.g. by right-clicking in Windows explorer from this directory.
 - Issue the following commands in the bash shell:
   - `vagrant up`, to boot the virtual machine
   - `vagrant ssh` to log in to the virtual machine. You now get a prompt like `[vagrant@localhost ~]`.
