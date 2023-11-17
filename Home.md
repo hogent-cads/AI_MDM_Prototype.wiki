@@ -39,6 +39,30 @@ Studying the data profiling reports might uncover possible areas for use of the 
 
 ### Data Cleaning
 
+We now choose Data Cleaning from the Functionality dropdown and load again the resto dataset:
+
+[[/images/datacleaning_resto.png|Datacleaning-resto]]
+
+We now have three options for data cleaning: Structure Detection, Fuzzy Matching and Cleaning Pipelines. 
+
+#### Structure Detection
+
+Hiermee vinden we  gemakkelijk waarden in een kolom met een afwijkend patroon, bijv. een cijfer in één enkele familienaam, terwijl in de rest van de lijnen de familienaam enkel letters bevat. 
+
+With structure detection we can easily find fields with an anomalous pattern, e.g. a digit in a lastname, if all other rows only have letters in their lastname. 
+
+#### Fuzzy Matching
+
+Fuzzy matching allows to find similar values in a single column based on some distance measure (or cluster method), which you can choose between fingerprint, phonetic-fingerprint,  ngram-fingerpint and levenshtein. After configuring the chosen method, the tool detects clusters of similar values as in the example below. 
+
+[[/images/fuzzy-matching-clusters.png|Fuzzy Matching-resto]]
+
+Finally, you can confirm the found clusters and replace choose an single value for each cluster. 
+
+#### Cleaning Pipelines
+
+
+
 ### Deduplication
 
 ### Rule Learning
