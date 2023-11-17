@@ -59,7 +59,7 @@ Finally, you can confirm the found clusters and choose an single value for each 
 
 #### Cleaning Pipelines
 
-
+With this option we can compose a batch of basic data cleaning operations: removing blanks, convert to upper- or lowercase, fill empty cells, remove digits, URLs, stopwords, punctuations, etc. 
 
 ### Deduplication
 
