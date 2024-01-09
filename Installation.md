@@ -71,7 +71,7 @@ Note: The following steps were tested on Alma Linux 9.1.
 - The `AI_MDM_Prototype` directory contains the script `start-aimdm.sh` to start the tool. Make sure the start script is executable, e.g. `chmod 755 start-aimdm.sh`
 - Start the tool using: `./start-aimdm.sh`
 
-Stopping the tool can be done by killing the processes running on port `8080` and `8051`.
+Stopping the tool can be done by killing the processes running on port `8000` and `8051`.
 
 ### Installation on an existing Linux System
 
