@@ -69,7 +69,7 @@ Note: The following steps were tested on Alma Linux 9.1.
 - Run the installation script: `./install-aimdm.sh`
 - The installation script will create a directory `AI_MDM_Prototype` in the current directory.  This directory contains the tool. Move into this directory.
 - The `AI_MDM_Prototype` directory contains the script `start-aimdm.sh` to start the tool. Make sure the start script is executable, e.g. `chmod 755 start-aimdm.sh`
-- Start the tool using: `./start_aimdm.sh`
+- Start the tool using: `./start-aimdm.sh`
 
 Stopping the tool can be done by killing the processes running on port `8080` and `8051`.
 
