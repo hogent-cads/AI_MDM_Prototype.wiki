@@ -61,7 +61,7 @@ by performing the following steps in order on the string value:
 - all punctuation and control characters are removed
 - extended western characters are normalized to ASCII
 - split the string into whitespace separated tokens
-- the tokens are sorted duplicates are removed
+- the tokens are sorted and duplicates are removed
 - the tokens are joined back together with a single space between them
 
 Two strings end up in the same cluster if their fingerprints are identical.
